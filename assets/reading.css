@@ -1,0 +1,173 @@
+/* Desktop presentation. Keep type separate from the model's metre-based SVG coordinates. */
+@media(min-width:901px){
+ :root{--read:clamp(17.5px,min(7.5px + .82vw,8px + 1.36vh),25px);--aux:calc(var(--read) - 2.8px);--ui:calc(var(--read) - .8px);--muted:#585c56;--x:clamp(26px,3.55vw,100px);--head:clamp(64px,8.25vh,102px)}
+ nav a{font-size:clamp(19px,7px + .9vw,27px);font-weight:530}
+ nav{gap:clamp(20px,3.2vw,74px)}
+ .brand{font-size:clamp(22px,10px + .83vw,30px)}.brand img{width:1.64em}
+ header .tools svg,.view #zoom svg{width:clamp(21px,1.36vw,30px);height:auto}
+ .page{grid-template-columns:clamp(334px,28.35vw,674px) minmax(0,1fr);gap:clamp(23px,3.1vw,80px)}
+ .page aside{font-size:var(--read);line-height:1.52}
+ .page aside h2{font-size:clamp(31px,min(2.68vw,4.65vh),65px);letter-spacing:-.033em}
+ .intro p,p,.page aside p,.busPage aside>p,.busPage #coverage p,.station aside>p{font-size:var(--read);line-height:1.68;color:#414540}
+ .intro p{max-width:min(23em,97%);line-height:1.82}
+ .eyebrow,.eyebrow span,.kicker,.railitem small,.pin span,.hero .zoomBtn{font-size:var(--aux)}
+ .railitem b,.view .row b,.page aside h3,.action,.dhead b{font-size:var(--read)}
+ .railitem small{letter-spacing:.05em}
+ .page aside .note,.page small,.page .sub,.caption,.caption .id,.legend,.pairscale,.track,.busPage .busCount span,.busPage #busLimit button,.busPage #missed,.busPage #routeKey,.stack button b,.view .row small,.stepper b,.spacekey{font-size:var(--aux);line-height:1.56}
+ .page .note,.page small,.page .sub{color:var(--muted)}
+ .page aside .metrics small{font-size:calc(var(--read) - 2px)}
+ .metric{font-size:clamp(34px,min(2.92vw,5.2vh),64px)}
+ .metrics{gap:10%}
+ .tabs{column-gap:1.25em}
+ .tabs button,.locationgrid button,.locationgrid small,.stack button,.compLabels,.indexline,select,.pn,#guide,.link,.dhead #fit{font-size:var(--ui);line-height:1.5}
+ .tabs button,.locationgrid button{font-size:var(--read);font-weight:510}
+ .buttons button,.buttons a,.soft,.play,.track button,.switcher button,.caption .switcher button,#studyCuts button,#miles,.busPage #busLimit .row,.busPage #journeyHead,.busPage #trace,.busPage #limit,.busDists,.busArrival,.busPage #extra{font-size:calc(var(--read) - 1.75px);line-height:1.5}
+ .switcher button{color:#595e57}.switcher button.sel{color:var(--r)}
+ .locationgrid button{padding:.49em 0}.locationgrid{column-gap:22px}
+ .legend i.sq{height:.8em;width:.8em}.legend{gap:.42em 1em}
+ .caption .sub,.caption .id{line-height:1.53}.caption{padding-top:.62em}
+ .page .view>.row{height:auto;min-height:40px;line-height:1.38}.view .tools{flex-shrink:0}
+ .stepper a{width:min(1.35vw,38px)}.stepper b{margin-right:10px}.pn{gap:10px}
+ .spacekey{line-height:1.4}#guide{margin-right:14px;min-width:0}
+ #index{width:min(45vw,810px);min-width:565px}
+ #stControls .st9panel{font-size:var(--aux)!important}#stControls .st9panel :is(.st9para,.st9floor button,.st9compare button,.st9grid button,.st9head){font-size:var(--aux)}
+ .page .busChoice select{height:auto;margin:0}.busPage #routeKey{gap:clamp(8px,1.05vw,21px)}
+ .busPage #routeKey i{width:1.5em}.busPage .busDists{column-gap:12px}
+}
+@media(min-width:901px) and (max-height:965px){
+ .page{padding:1.65vh 0}.page aside>p{margin:.55em 0 .7em}.page aside p,.busPage #coverage p{line-height:1.58}
+ .eyebrow{margin-bottom:9px}.tabs{margin:8px 0 11px}.tabs button{padding:6px 0}
+ .metrics{margin:8px 0 10px}.page aside .note{margin-top:10px}.legend{margin:8px 0}
+ .locationgrid{margin-top:12px}.locationgrid button{padding:.36em 0}
+ select{padding:7px 10px;margin:7px 0}.stack button,#sheets button{min-height:32px;padding:5px 1px}
+ .busPage #busLimit{margin:9px 0;padding:8px 0}.busPage aside>p{margin:7px 0}
+ .buttons button,.buttons a,.soft{padding:7px 10px}.buttons{margin:10px 0}
+ .busPage .busCount{margin:3px 0 6px}.busPage #journeyHead{margin-bottom:7px}
+ #spanMap{height:20vh;margin:11px 0}.divider{margin:10px 0}#locator svg{height:80px}
+ .barplot{max-height:70px}
+}
+@media(min-width:901px) and (max-height:820px){
+ :root{--head:62px}.page{padding:10px 0}
+ .page aside>p,.busPage aside>p{margin:6px 0 8px}.page aside p,.busPage #coverage p{line-height:1.49}
+ .page aside .note{margin-top:7px;line-height:1.45}
+ .eyebrow{margin-bottom:6px}.tabs{margin:5px 0 7px}.tabs button{padding:5px 0}
+ .metrics{margin:7px 0 9px}.metrics small{margin-top:2px}
+ .locationgrid{margin-top:8px}.locationgrid button{padding:.29em 0}
+ .page aside .stack button,#sheets button{min-height:29px;padding:3px 0}
+ .buttons{margin:7px 0}.buttons button,.buttons a,.soft{padding:6px 9px}
+ .busPage #busLimit{margin:7px 0;padding:5px 0}
+ .busPage #journeyHead,.busPage .busArrival{margin:5px 0}.busPage #busLimit input{height:15px;margin-top:3px}
+ .stepper a{width:1.05vw}.stepper{gap:3px}
+ #spanMap{height:19vh;margin:6px 0}#locator svg{height:60px}#analysis{margin-top:6px}
+ .page .view>.row{min-height:36px}.caption{padding-top:6px}.stage{margin-bottom:7px}
+ .barplot{max-height:60px;margin:6px auto}
+}
+@media(min-width:901px) and (max-width:1220px){
+ .page{grid-template-columns:clamp(322px,30vw,360px) minmax(0,1fr);gap:2.15vw}
+ :root{--x:2.6vw}nav{gap:1.94vw}nav a{font-size:18px}
+ .stepper a{display:none}.pn:first-child,.pn:last-child{min-width:0}
+ .page .view>.row{flex-wrap:wrap;gap:2px}.page .view .tools{margin-left:auto}
+ .busPage .view #title:has(.allBus){order:2;width:100%}
+ .railitem svg{display:none}.enter{gap:13px}
+}
+
+@media(min-width:901px){
+ .page .locationgrid small{color:var(--r)}
+ .station .st9box :is(.st9bar,.st9title,.st9tip,.st9title strong),
+ #stControls .st9panel :is(.st9head button,.st9rail,.st9compare small,.st9floor button b,.st9floor button span:last-child){font-size:var(--aux);font-family:inherit}
+ #stControls .st9panel .st9compare b{font-family:inherit;font-size:calc(var(--read) + 3px)}
+}
+@media(min-width:901px) and (max-height:980px){
+ .home{padding-bottom:2.8vh}
+ #stControls .st9panel .st9floor{display:grid;grid-template-columns:1fr 1fr}
+ #stControls .st9panel .st9floor button{display:flex;justify-content:flex-start;padding:6px 4px}
+ #stControls .st9panel .st9floor button span:last-child{display:none}
+ #stControls .st9panel .st9grid button{padding:5px 3px}
+ .station aside>p{display:none}
+ #stControls .st9panel .st9compare{margin:4px 0}
+}
+
+#spanMap{cursor:zoom-in}
+.busDists,.walkingKey,.walkingKey>span,.busDists button,.serviceKey{display:inline-flex;align-items:center}
+.busDists,.walkingKey{gap:1.12em;flex-wrap:wrap}
+.busDists button,.walkingKey>span,.serviceKey{color:#74233a;font-weight:620;gap:.45em;white-space:nowrap}
+.busDists button{padding:0 0 3px;border-bottom:1px solid transparent}
+.busDists button:first-child{color:#464b45}
+.busDists button.leg1{color:#146971}
+.busDists button:is(:hover,[aria-pressed="true"]){border-color:currentColor}
+.walkingKey .beforePath{color:#536361}
+.busDists i,.walkingKey i,.serviceKey:before{width:1.6em;display:inline-block;height:0;border-top:3px solid currentColor}
+.busDists .leg0 i,.walkingKey .beforePath i{border-top-style:dashed}
+.serviceKey{color:var(--line)}.serviceKey:before{content:''}
+.busPage.atDoor #journeyHead{margin-top:3px}
+@media(max-width:900px){.busDists{gap:1em;font-size:13.5px}.busPage.atDoor .view #title{font-size:13px}.busPage.atDoor .view>.row{height:auto}.view .caption:has(.walkingKey) #extra{display:none}}
+
+#roadKey button{border-bottom:1px solid transparent;gap:.43em;font-weight:540}
+#roadKey button[aria-pressed=true]{border-color:currentColor}
+#roadKey{column-gap:.9em}
+
+#frontKey .legend span:nth-child(2) i{height:.7em}
+#frontKey .legend span:nth-child(3) i{background:none!important;border-top:3px dotted var(--r)}
+#frontKey .legend{column-gap:.9em}
+.frontpic{overflow:hidden}.frontSingle{width:min(100cqw,calc(84cqh * var(--aspect)))}
+.frontSingle svg{width:100%}
+#locator:has(.streetLocator){cursor:zoom-in}
+.streetLocator{cursor:zoom-in;flex:none}
+.pairwrap.overlay{width:min(100cqw,calc(81cqh * var(--ratio)))}
+.pairwrap.overlay .swipe{width:100%;height:auto;aspect-ratio:var(--ratio)}
+.pairwrap.overlay .pairscale{width:100%}
+@media(max-width:900px){
+ .pairwrap.overlay{width:min(100cqw,calc(70cqh * var(--ratio)))}
+ .frontSingle{width:min(100cqw,calc(78cqh * var(--aspect)))}
+ .pairwrap .compLabels{margin-bottom:6px}
+}
+
+/* The six pickers share the navigation typography and the current chapter colour. */
+.chooser{position:relative;width:100%;min-width:0;margin:10px 0;font-size:var(--ui,15px)}
+.chooser select,.busChoice .chooser select{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:-1;padding:0;margin:0;width:100%;height:100%}
+.busChoice .chooser{margin:0;flex:1}
+.choiceBtn,#choiceList [role=option]{display:flex;align-items:center;gap:.8em;min-width:0;width:100%;text-align:left;line-height:1.32;justify-content:flex-start;padding:.53em .78em;font-weight:500}
+.choiceBtn{background:#fff;border:1px solid #d1d1ca;border-radius:3px}
+.choiceBtn:is(:hover,[aria-expanded=true]){border-color:var(--r);color:var(--r)}
+.choiceBtn svg,#choiceList [role=option] svg{flex-shrink:0;margin-left:auto;color:var(--r)}
+.choiceBtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.choiceName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.choiceCode{font:620 .91em/1.35 Cabinet,Han,sans-serif;font-variant-numeric:tabular-nums;color:#767770;letter-spacing:.035em}
+.choiceBtn .choiceCode{color:var(--r)}
+#choicePopup{position:fixed;z-index:9999;background:#fff;border:1px solid #d6d5ce;border-radius:4px;box-shadow:0 9px 34px #2314101a,0 2px 5px #27181a0c;font-size:var(--ui,15px);display:flex;flex-direction:column;overflow:hidden}
+#choicePopup[hidden]{display:none}
+#choiceList{overflow-y:auto;outline:none;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cbc5c2 transparent;padding:5px;min-height:0}
+#choiceList [role=option]{cursor:pointer;padding:.48em .58em;border-left:2px solid transparent;border-radius:2px}
+#choiceList [role=option]:not([aria-selected=true]) svg{visibility:hidden}
+#choiceList .pointed{background:#f2f2ee}
+#choiceList [aria-selected=true]{background:#f8f1f2;color:var(--r);border-color:var(--r);font-weight:650}
+#choiceList [aria-selected=true] .choiceCode{color:var(--r)}
+#choiceList [aria-selected=true].pointed{background:#f5ebed}
+.choiceSearch{display:flex;gap:.7em;align-items:center;color:#6d6d68;border-bottom:1px solid var(--rule);margin:0 .8em;padding:.64em 0}
+.choiceSearch input{border:none;outline:none;flex:1;min-width:0;color:var(--ink);font-size:.95em}
+.emptyChoice{padding:1.2em .7em;color:var(--muted);text-align:center}
+#sysCtl .chooser{margin-top:1em}
+@media(min-width:901px) and (max-height:965px){.chooser{margin:7px 0}.choiceBtn{padding:.4em .62em}}
+@media(max-width:900px){.choiceBtn{min-height:42px}.choiceSearch input{font-size:16px}#choiceList [role=option]{min-height:42px}}
+
+#guideBack{color:#5b5e58;font-size:var(--aux,14px);margin-right:1.3em;white-space:nowrap}
+#guideBack:hover{color:var(--r)}.keyHint{font-size:var(--aux,13px);color:var(--muted);padding:.5em 0 .9em}
+.stepper a{width:min(1.13vw,32px)}
+@media(max-width:1440px){.stepper a{width:.84vw}#guideBack{margin-right:.8em}}
+@media(max-width:1240px){.stepper a{display:none}}
+@media(max-width:900px){.keyHint{display:none}.stepper b{display:none}#guideBack{margin-right:12px}#guideBack svg{display:none}#guide .spacekey{display:none}}
+/* Lane study */
+.blockTurn,.localPager,.localPager button{display:inline-flex;align-items:center;gap:.5em}
+.blockTurn,.localPager{white-space:nowrap;color:var(--r)}
+.localPager b{font-weight:500;font-variant-numeric:tabular-nums}
+.localPager button{justify-content:center;min-width:28px;min-height:28px}
+#laneOut{font-size:inherit;color:var(--r);padding-right:.68em;border-right:1px solid var(--line)}
+.laneBlock{cursor:zoom-in}
+.laneBlock:focus-visible rect{stroke:#5e1e2c;stroke-width:1.2}
+.bridgeHot:hover text,.bridgeHot:focus-visible text{fill:var(--r)}
+@media(max-width:700px){
+.view:has(.localPager) .caption{display:flex;flex-wrap:wrap;gap:3px 8px}
+.view:has(.localPager) .caption #extra{display:flex;margin-left:auto;justify-content:flex-end}
+.view:has(.localPager) .caption .sub{flex:1 1 200px}
+.view:has(.localPager) .switcher button{min-height:33px}
+}
