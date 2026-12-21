@@ -1,6 +1,6 @@
 'use strict'
-S.stops[18][0]='北圩西·北行';S.stops[19][0]='北圩西·南行'
-const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),R='#5e1e2c',G='#5e7863',B='#477680',K='#262623',A='assets/',pad=n=>String(n).padStart(2,'0'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),url=n=>A+n+'.webp'+(n==='sheet2'?'?v=0d7f9673da':'')
+window.S={v:{city:{"a":[[0.8987940549850464,0.4383711516857147,0.0],[0.2638183534145355,-0.5409077405929565,-0.7986354827880859],[0.35009875893592834,-0.7178088426589966,0.6018150448799133]],"c":[491.0416259765625,518.367431640625,27.118972778320312],"w":1362.5714235839841,"ratio":1.49}}}
+const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),R='#5e1e2c',G='#5e7863',B='#477680',K='#262623',A='assets/',pad=n=>String(n).padStart(2,'0'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),url=Delivery.url
 const icons={next:'M3 12h18m-7-7 7 7-7 7',prev:'M21 12H3m7-7-7 7 7 7',up:'M5 19 19 5 M6 5h13v13',menu:'M2 5h20M2 12h20M2 19h20',full:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',ink:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 2v20',zoom:'M17 17l5 5M19 11a8 8 0 1 0-16 0 8 8 0 1 0 16 0M11 7v8M7 11h8',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',rain:'M6 15a4 4 0 0 1 0-8 6 6 0 0 1 11.6 1.2A3.5 3.5 0 0 1 18 15M9 13l-3 8m8-8-3 8m8-8-3 8',play:'M6 3v18l14-9Z',pause:'M7 4v16M17 4v16',down:'M12 2v14m-6-6 6 6 6-6M3 17v4h18v-4',cube:'M12 2 2 7.5v10L12 23l10-5.5v-10L12 2ZM2 7.5 12 13l10-5.5M12 13v10'}
 function ic(k,s=19){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="'+icons[k]+'"/>'+(k==='ink'?'<path d="M12 2A10 10 0 0 1 12 22Z" fill="currentColor"/>':'')+'</svg>'}
 const pages=[
@@ -25,6 +25,7 @@ let page=0,sub='',clean=[],zoomTarget=null,runId=0
 const on=(q,fn,ev='click')=>{let el=typeof q==='string'?$(q):q;if(el)el['on'+ev]=fn}
 const out=(q,s)=>{$(q).innerHTML=s},each=(q,f)=>$$(q).forEach(f),go=(n,t='')=>{location.hash=pages[n][0]+(t?'/'+t:'')}
 function im(k,cl='',alt=''){return '<img draggable="false" class="'+cl+'" src="'+url(k)+'" alt="'+alt+'">'}
+function thumb(k,alt=''){return '<img draggable="false" class="monoimg" width="234" src="'+Delivery.thumb(k)+'" alt="'+alt+'">'}
 function choice(id,names,sel=0,cls='tabs'){return '<div id="'+id+'" class="'+cls+'">'+names.map((v,i)=>'<button class="'+(sel===i?'sel':'')+'" aria-pressed="'+(sel===i)+'" data-i="'+i+'">'+v+'</button>').join('')+'</div>'}
 function mark(id,i){each('#'+id+' button',(b,j)=>{b.classList.toggle('sel',i===j);b.setAttribute('aria-pressed',i===j)})}
 function bind(id,fun){each('#'+id+' button',(b,i)=>on(b,()=>{mark(id,i);fun(i)}))}
@@ -61,12 +62,12 @@ function nav(){
  document.title=page?p[1]+' · 第二岸线':'第二岸线 · The Second Shore'
  const num=order.indexOf(page),prev=pages[order[num-1]],next=pages[order[(num+1)%pages.length]]
  out('footer',page?'<a class="pn" href="#'+prev[0]+'">'+ic('prev')+'<span>'+(page===1?'首页':prev[1])+'</span></a><div class="stepper"><button id="guideBack" aria-label="上一步">'+ic('prev',16)+' 上一步</button><button id="guide"  title="空格键逐步讲解"></button><b>'+pad(order.indexOf(page))+' / '+(pages.length-1)+'</b>'+order.slice(1).map(j=>pages[j]).map((p,i)=>'<a class="'+(i+1===num?'on':'')+'" href="#'+p[0]+'" title="'+p[1]+'" aria-label="'+p[1]+'"><i></i></a>').join('')+'</div><a class="pn" href="#'+next[0]+'"><span>'+(num===pages.length-1?'回到首页':next[1])+'</span>'+ic('next')+'</a>':'')
- p[5]();guide()
+ Delivery.loadPage(page,()=>{p[5]();guide()})
 }
 function home(){
  const anchors=[[320,660,5,'北埠站',7],[505,492,0,'内岸草场',3],[680,488,13,'学园',9],[628,85,1,'河湾码头',8]]
  const links=[[3,'park_w','涨水以后','Waterline'],[6,'arc','高廊漫游','Promenade'],[9,'hall_open','揭开屋顶','Cutaway'],[pages.length-1,'plan','技术图集','Drawings']]
- out('#root','<div class="home fadein"><section class="hero"><div class="intro"><div class="kicker">ETOPIA　/　1 KM²</div><h1>第二岸线</h1><div class="eng">The Second Shore</div><p>南河划出第一道岸。雨季来临，城中的草场和浅谷蓄起雨水，另一道岸随之显现。人们把市集搬到廊下，沿高处继续穿过城市。</p><div class="enter"><a class="action" href="#plan">开始讲解 '+ic('next',21)+'</a><a class="link" href="#model">'+ic('cube',17)+'三维探索</a></div></div><div class="heroart"><div class="modelcanvas">'+im('city','monoimg','南河与内岸的城市鸟瞰')+im('city_w','over monoimg','控制水位情景')+anchors.map(([x,y,z,n,j])=>{let [u,v]=proj('city',x,y,z);return '<a href="#'+pages[j][0]+(j===9?'/school':'')+'" class="pin" style="left:'+u+'%;top:'+v+'%"><i></i><span>'+n+'</span></a>'}).join('')+'</div>'+choice('weather',[ic('sun',17)+'晴日',ic('rain',17)+'蓄水'],0,'switcher')+'<button class="zoomBtn square" aria-label="放大鸟瞰">'+ic('zoom')+'</button></div></section><div class="homerail">'+links.map(([j,k,t,en])=>'<a class="railitem" href="#'+pages[j][0]+'"><div class="crop">'+im(k,'monoimg',t)+'</div><div><small>'+en+'</small><b>'+t+'</b></div>'+ic('up',16)+'</a>').join('')+'</div></div>')
+ out('#root','<div class="home fadein"><section class="hero"><div class="intro"><div class="kicker">ETOPIA　/　1 KM²</div><h1>第二岸线</h1><div class="eng">The Second Shore</div><p>南河划出第一道岸。雨季来临，城中的草场和浅谷蓄起雨水，另一道岸随之显现。人们把市集搬到廊下，沿高处继续穿过城市。</p><div class="enter"><a class="action" href="#plan">开始讲解 '+ic('next',21)+'</a><a class="link" href="#model">'+ic('cube',17)+'三维探索</a></div>'+Delivery.controls()+'</div><div class="heroart"><div class="modelcanvas">'+im('city','monoimg','南河与内岸的城市鸟瞰')+('<img class="over monoimg" draggable="false" alt="控制水位情景" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==">')+anchors.map(([x,y,z,n,j])=>{let [u,v]=proj('city',x,y,z);return '<a href="#'+pages[j][0]+(j===9?'/school':'')+'" class="pin" style="left:'+u+'%;top:'+v+'%"><i></i><span>'+n+'</span></a>'}).join('')+'</div>'+choice('weather',[ic('sun',17)+'晴日',ic('rain',17)+'蓄水'],0,'switcher')+'<button class="zoomBtn square" aria-label="放大鸟瞰">'+ic('zoom')+'</button></div></section><div class="homerail">'+links.map(([j,k,t,en])=>'<a class="railitem" href="#'+pages[j][0]+'"><div class="crop">'+thumb(k,t)+'</div><div><small>'+en+'</small><b>'+t+'</b></div>'+ic('up',16)+'</a>').join('')+'</div></div>')
  const lay=()=>{let t=$('.modelcanvas');if(!t)return;let w=t.clientWidth,h=t.clientHeight;let lines=''
  each('.pin',(e,j)=>{let x=parseFloat(e.style.left),y=parseFloat(e.style.top);let [u,v]=[[14,16],[66,9],[92,72],[77,96]][j];let dx=(u-x)*w/100,dy=(v-y)*h/100
  e.style.setProperty('--dx',dx+'px');e.style.setProperty('--dy',dy+'px')
@@ -74,11 +75,11 @@ function home(){
  lines+=path('M'+x+' '+y+'L'+bend+' '+(v+3.6)+'H'+(2*u-bend),R,.8)
  });t.querySelector('.leaders')?.remove();t.insertAdjacentHTML('beforeend','<svg class="leaders" viewBox="0 0 100 100" preserveAspectRatio="none">'+lines+'</svg>')}
  lay();let observe=new ResizeObserver(lay);observe.observe($('.modelcanvas'));clean.push(()=>observe.disconnect())
- let wet=0;bind('weather',i=>{$('.over').style.opacity=wet=i;$$('.pin span')[1].textContent=i?'内岸水面':'内岸草场'});on('.zoomBtn',()=>expand(wet?'city_w':'city','第二岸线 · 城市鸟瞰'))
+ let wet=0;bind('weather',i=>{const el=$('.over');wet=i;el.style.opacity=0;if(i){el.onload=()=>{if(wet)el.style.opacity=1};if(el.getAttribute('src')!==url('city_w'))el.src=url('city_w');else if(el.complete&&el.naturalWidth)el.style.opacity=1};$$('.pin span')[1].textContent=i?'内岸水面':'内岸草场'});on('.zoomBtn',()=>expand(wet?'city_w':'city','第二岸线 · 城市鸟瞰'))
 }
 function expand(src,title){
  if(!src)return
- const box=$('#lens');out('#large b',title);box.innerHTML=src.startsWith('<')?src:im(src,'',title);box.className='monoimg';$('#large').showModal()
+ const box=$('#lens');out('#large b',title);box.innerHTML=src.startsWith('<')?src:im(src,'',title);box.className='monoimg';$('#large').showModal();Delivery.enhance(box)
  let z=1,x=0,y=0,drag=null;const pts=new Map(),draw=()=>{let w=box.clientWidth,h=box.clientHeight;x=clamp(x,-w*(z-1)/2,w*(z-1)/2);y=clamp(y,-h*(z-1)/2,h*(z-1)/2);box.firstElementChild.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'}
  const scale=(v,a=0,b=0)=>{let k=clamp(v,1,16);x=a+(x-a)*k/z;y=b+(y-b)*k/z;z=k;draw()}
  on('#plus',()=>scale(z*1.5));on('#minus',()=>scale(z/1.5));on('#fit',()=>scale(1));on('#shut',()=>$('#large').close())
@@ -281,12 +282,14 @@ function plan(){
 }
 function city(){
  frame('从南河回望城市，楼群退到两侧。转动模型，观察塔身如何错开，以及暗红色的公共高廊在哪里接上二层。',choice('cam',['全城','草场','北埠','花市'])+choice('layers',['建筑群','高廊','抬走屋盖','蓄水','光伏'],0,'buttons')+'<div class="divider"></div><div class="row">'+play('turn','自动环绕')+'<button class="play" id="homeCam">重置视角</button></div><p id="explain" class="note"></p>', '三维浏览采用模型简化网格。地面铺装、树木、栏杆和人物详见技术图。')
- out('#stage','<div id="orbit" class="art"><canvas aria-label="可旋转的城市模型" tabindex="0"></canvas></div>')
+ out('#stage','<div id="orbit" class="art"><canvas aria-label="可旋转的城市模型" tabindex="0"></canvas><div class="meshCover">'+im('city','monoimg','城市模型预览')+'</div></div>' )
  view('城市模型','拖动旋转，滚轮缩放。按住 Shift 拖动可平移，触屏双指可缩放。',null)
  let alive=true;clean.push(()=>{alive=false})
- const start=()=>{if(!alive)return;try{clean.push(orbit())}catch(e){fallback()}presenter?.restoreModel()}
- function fallback(){if(!alive)return;let i=0;function show(k){let name=['city','park','gate','yards'][i];if(k===1)name='arc';if(k===2)name='hall_open';if(k===3)name='park_w';if(k===4)name='sun';photo(name,'城市轴测 · 定向视图','当前浏览器未提供可用的 WebGL，已切换为模型定向图。')};bind('cam',j=>{i=j;show(0)});bind('layers',show);$('#turn').style.display='none';on('#homeCam',()=>{i=0;show(0)});show(0)}
- if(window.MESH)start();else{let s=document.createElement('script');s.src=A+'model.js';s.onload=start;s.onerror=fallback;document.head.appendChild(s)}
+ out('#explain','正在载入可旋转模型…')
+ const start=()=>{if(!alive)return;$('#orbit .meshCover')?.remove();out('#explain','');try{clean.push(orbit())}catch(e){fallback()}presenter?.restoreModel()}
+ function fallback(){if(!alive)return;out('#explain','');let i=0;function show(k){let name=['city','park','gate','yards'][i];if(k===1)name='arc';if(k===2)name='hall_open';if(k===3)name='park_w';if(k===4)name='sun';photo(name,'城市轴测 · 定向视图','三维模型暂不可用，当前显示模型定向图。')};bind('cam',j=>{i=j;show(0)});bind('layers',show);$('#turn').style.display='none';on('#homeCam',()=>{i=0;show(0)});show(0)}
+ if(window.MESH)start()
+ else Delivery.script(Delivery.mesh).then(()=>window.MESH?start():fallback(),fallback)
 }
 function center(b){return [0,1].map(k=>b.lo.reduce((n,p)=>n+(k?1000-p[k]:p[k])/b.lo.length,0))}
 function waterD(b,t){
@@ -577,6 +580,10 @@ function street(){
  out('#act',choice('cutDetail',['整街','左侧放大','右侧放大'],0,'switcher'))
  bind('cutDetail',v=>{detail=v;draw()})
  function draw(){
+  if(!navigator.onLine&&location.protocol!=='file:'&&!ShoreConfig.sections.includes(S.shadeLines.indexOf(arr[i]))){
+   const available=arr.map((z,j)=>[j,S.shadeLines.indexOf(z)]).filter(([j,idx])=>ShoreConfig.sections.includes(idx))
+   if(available.length)i=available.sort((a,b)=>Math.abs(a[0]-i)-Math.abs(b[0]-i))[0][0]
+  }
   let [name,m,x,y,w,l,r,f,b,L,H,F]=arr[i]
   let idx=S.shadeLines.indexOf(arr[i]),e=PROFILES[idx],pt=e.p,ux=e.f[0],uy=-e.f[1],xx=pt[0],yy=1000-pt[1]
   let back=pic('sections/'+idx,0,0,1000,640)
@@ -602,7 +609,7 @@ function street(){
   out('#sampleNo',(i+1)+' / '+arr.length);setRange($('#sample'),i)
   const tip=idx===219?'右侧教学楼二层临街，三层连桥后退 6.64 米。':idx===21?'右侧市民大堂的二层在市场上方挑空，高侧窗引入天光。':''
   const caption=detail===2&&tip?tip:detail?'黑色横线为楼板，板下灰带为梁，深灰竖向构件为柱。':tip||'粗黑线勾出剖切轮廓，暗红标尺标出街墙高度。选择左右侧可放大看楼层。'
-  view(name+'　/　距起点 '+m+' m',caption,()=>$('.map').outerHTML)
+  view(name+'　/　距起点 '+m+' m',(!navigator.onLine&&location.protocol!=='file:'?'离线展示代表测点。':'')+caption,()=>$('.map').outerHTML)
  }
  function init(x,idx){j=x;arr=S.shadeLines.filter(v=>v[0]===streets[j]);i=idx?arr.indexOf(idx):0;pickRow('road',j);out('#sampleCtl','<div class="row"><small>沿街移动测点</small><b id="sampleNo"></b></div>'+slider('sample',i,Math.max(1,arr.length-1),'沿街测点'));slide('sample',v=>{i=Math.min(v,arr.length-1);draw()});draw()}
  on('#road',e=>init(+e.target.value),'change')
@@ -699,6 +706,7 @@ function atlas(){
    part===4?'<b>哥本哈根的启发 · 市集先上岸，草场再蓄水</b><p>借鉴恩厄公园的分时使用方式，把城市草场留作雨季的临时蓄水空间。</p>'+['晴日开市|从草场直穿到学园，步行 311.5 米。','预警移摊|18 个摊位移入西岸雨廊，留出 4 米中巷。','低场蓄水|改走北侧高路，全程 370.2 米，多走 58.7 米。'].map((t,j)=>'<div>'+section((485+j*114.5)+' 444 104 66',t.split('|')[0])+'<p><strong>'+t.split('|')[0]+'</strong>'+t.split('|')[1]+'</p></div>').join(''):''
   $('.view').dataset.part=slug
   art(diagram(areas)+(mini?'<div class="read02">'+mini+'</div>':''))
+  if(part&&navigator.onLine&&!navigator.connection?.saveData)Delivery.enhance($('#stage'),true)
   view('02　/　'+sheets[1],caption,diagram(''))
   on('.art',e=>{
    const hit=e.target.closest('[data-read]')
@@ -734,7 +742,7 @@ function atlas(){
 
 function setup(){
  for(let k of ['ink','full','menu'])out('#'+k,ic(k,20))
- function menu(){out('#list','<div class="keyHint">空格或 → 下一步　 ← 上一步　 PageUp / PageDown 翻页</div>'+order.map((id,j)=>{let [slug,t,en,img]=pages[id];return `<a class="indexline ${id===page?'on':''}" href="#${slug}"><b>${pad(j)}</b>${im(img,'monoimg')}<span>${t}</span>${ic('up',16)}</a>`}).join(''));each('#list a',e=>on(e,()=>$('#index').close()));$('#index').showModal()}
+ function menu(){out('#list',Delivery.controls()+'<p class="prepText"></p><div class="keyHint">空格或 → 下一步　 ← 上一步　 PageUp / PageDown 翻页</div>'+order.map((id,j)=>{let [slug,t,en,img]=pages[id];return `<a class="indexline ${id===page?'on':''}" href="#${slug}"><b>${pad(j)}</b>${thumb(img,t)}<span>${t}</span>${ic('up',16)}</a>`}).join(''));each('#list a',e=>on(e,()=>$('#index').close()));Delivery.status();$('#index').showModal()}
  on('#menu',menu);on('#index .dhead button',()=>$('#index').close())
  on('#ink',()=>$('#ink').setAttribute('aria-pressed',document.body.classList.toggle('mono')))
  on('#full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){document.body.classList.toggle('focusMode')}})

@@ -1,0 +1,17 @@
+
+/* Network options */
+.prepRow{display:flex;gap:1.6em;align-items:center;flex-wrap:wrap}
+.intro .prepRow{margin-top:18px;font-size:clamp(13px,.86vw,17px);color:var(--muted);gap:1.35em}
+.prepRow button,.prepRow a,.waitPanel a{display:inline-flex;align-items:center;gap:.4em}
+.prepRow button:disabled{opacity:1;color:var(--sage);cursor:default}
+.noCache .stash,.noCache .prepText{display:none}
+#list .prepRow{color:var(--r);font-size:16px;font-weight:550;margin:8px 0}
+#list .prepText{font-size:14px;line-height:1.6;max-width:44em;color:var(--muted);margin:6px 0 16px}
+.waitPanel{display:flex;align-items:flex-start;justify-content:center;flex-direction:column;margin:0 auto;min-height:62svh;padding:var(--x);max-width:860px}
+.waitPanel small{color:var(--r);font-size:1em;letter-spacing:.08em;text-transform:uppercase}
+.waitPanel p{margin:1em 0;font-size:1.1em;color:var(--muted)}
+.waitPanel a{color:var(--r)}
+.waitPanel>div{display:flex;gap:1.25em;align-items:center}
+#orbit .meshCover{display:flex;align-items:center;justify-content:center;position:absolute;inset:0;background:#fff;pointer-events:none}
+#orbit .meshCover img{width:100%;height:100%;object-fit:contain}
+@media(max-width:900px),(max-height:850px){.intro .prepRow{margin-top:10px}}
