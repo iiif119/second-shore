@@ -171,3 +171,36 @@
 .view:has(.localPager) .caption .sub{flex:1 1 200px}
 .view:has(.localPager) .switcher button{min-height:33px}
 }
+
+/* Integrated plate, including spatial detail views */
+.page .view.synthesis>.row{height:auto;flex-wrap:wrap;gap:4px 12px}
+.synthesis .sheetDetail{width:100%;height:100%;min-height:0;cursor:zoom-in;overflow:hidden}
+.synthesis .sheetDetail rect{fill:transparent;stroke:transparent;cursor:pointer;transition:stroke .18s}
+@media (hover:hover){.synthesis .sheetDetail rect:hover{stroke:var(--red,#5e1e2c);stroke-width:.65}}
+.synthesis #act #parts02{gap:clamp(10px,1.1vw,24px);display:flex;flex-wrap:nowrap}
+.synthesis #parts02 button{padding:8px 0;font-variant-numeric:tabular-nums}
+.synthesis .caption #extra{white-space:nowrap}
+.synthesis .caption #cap{flex:1}
+.page .view #act .overviewLink{display:inline-flex;align-items:center;gap:.38em;color:#5e1e2c;font-size:var(--aux,15px);white-space:nowrap}
+@media(max-width:780px){
+ .page .view.synthesis>.row{align-items:center}
+ .page .view.synthesis>.row .tools{width:100%;margin:0;justify-content:space-between}
+ .synthesis #act #parts02{gap:clamp(7px,3vw,20px)}
+ .page .synthesis #act #parts02 button{font-size:clamp(12px,3.6vw,16px);min-height:36px}
+ .synthesis .caption #cap{flex:1 0 100%}
+ .page .view #act .overviewLink{font-size:13px}
+}
+
+.read02{display:none}
+@media(max-width:660px){
+ .page:has(#sheets) .view.synthesis[data-part=map] #stage{height:101vw;max-height:none}
+ .page:has(#sheets) .view.synthesis:has(.read02) #stage{height:auto;max-height:none;container-type:normal;flex:none}
+ .synthesis .art:has(.read02){display:block;height:auto;cursor:zoom-in}
+ .synthesis .art:has(.read02) .sheetDetail{display:none}
+ .read02{display:grid;gap:12px;margin:10px 0 8px;font-size:15px;line-height:1.62;color:#3a403c;text-align:left;min-width:0}
+ .read02>b{font-size:16px;color:#252523}
+ .read02 p{font-size:15px;line-height:1.66;margin:0;color:inherit}
+ .read02>div{display:grid;grid-template-columns:48% 1fr;gap:12px;align-items:center}
+ .read02 strong{display:block;color:#477680;font-weight:600}
+ .cut02{display:block;width:100%;height:auto;overflow:hidden;max-width:430px;justify-self:center}
+}

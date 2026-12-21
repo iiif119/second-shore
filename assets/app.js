@@ -1,6 +1,6 @@
 'use strict'
 S.stops[18][0]='北圩西·北行';S.stops[19][0]='北圩西·南行'
-const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),R='#5e1e2c',G='#5e7863',B='#477680',K='#262623',A='assets/',pad=n=>String(n).padStart(2,'0'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),url=n=>A+n+'.webp'
+const $=q=>document.querySelector(q),$$=q=>Array.from(document.querySelectorAll(q)),R='#5e1e2c',G='#5e7863',B='#477680',K='#262623',A='assets/',pad=n=>String(n).padStart(2,'0'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),url=n=>A+n+'.webp'+(n==='sheet2'?'?v=0d7f9673da':'')
 const icons={next:'M3 12h18m-7-7 7 7-7 7',prev:'M21 12H3m7-7-7 7 7 7',up:'M5 19 19 5 M6 5h13v13',menu:'M2 5h20M2 12h20M2 19h20',full:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',ink:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20M12 2v20',zoom:'M17 17l5 5M19 11a8 8 0 1 0-16 0 8 8 0 1 0 16 0M11 7v8M7 11h8',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',rain:'M6 15a4 4 0 0 1 0-8 6 6 0 0 1 11.6 1.2A3.5 3.5 0 0 1 18 15M9 13l-3 8m8-8-3 8m8-8-3 8',play:'M6 3v18l14-9Z',pause:'M7 4v16M17 4v16',down:'M12 2v14m-6-6 6 6 6-6M3 17v4h18v-4',cube:'M12 2 2 7.5v10L12 23l10-5.5v-10L12 2ZM2 7.5 12 13l10-5.5M12 13v10'}
 function ic(k,s=19){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="'+icons[k]+'"/>'+(k==='ink'?'<path d="M12 2A10 10 0 0 1 12 22Z" fill="currentColor"/>':'')+'</svg>'}
 const pages=[
@@ -254,6 +254,7 @@ function plan(){
   out('#act','');out('#extra','北 ↑　1 km × 1 km')
   let el='',info,key=''
   if(!k){
+   out('#act','<a class="overviewLink" href="#atlas/2">看整合图 '+ic('up',16)+'</a>')
    sites.forEach(([x,y,n,id],i)=>{el+=tag(x,y,pad(i+1),i,'place',19)})
    info=metrics(metric('1.515','','全域毛容积率'),metric('1.66','万','估算居住人口'))+'<p>约 60.63 万平方米住宅楼面，按户均 95 平方米、每户 2.6 人估算。</p>'
    key=choice('locations',sites.map((s,i)=>'<small>'+pad(i+1)+'</small>'+s[2]),-1,'locationgrid')
@@ -672,11 +673,65 @@ function cuts(){
 }
 const sheets=['第二岸线 · 城市总平面','理论、系统与空间','低场与高路','跨园交通与公交绕行','高位慢行与立体换乘','草场两岸的公共建筑','城市剖面与街道断面','街谷剖透视','院街设计导则']
 function atlas(){
- let i=0
- frame('九张横向 A1 图纸，从城市总平面读到院街设计导则。点击图纸可放大，选下方链接下载整套图。',choice('sheets',sheets.map((s,j)=>'<b>'+pad(j+1)+'</b>'+s),0,'stack')+'<a class="link" href="assets/atlas.pdf" download="第二岸线_城市设计图集_A1.pdf">'+ic('down',16)+'下载完整图集</a>', '图集约 71 MB。打印采用 A1 横向，按实际大小输出。')
- function draw(){let key='sheet'+(i+1);photo(key,pad(i+1)+'　/　'+sheets[i],'A1　841 × 594 mm　 ·　 放大后滚轮缩放、拖动平移。');$('.art').style.cursor='zoom-in';on('.art',()=>$('#zoom').click());out('#extra','<a class="play" target="_blank" href="assets/atlas.pdf#page='+(i+1)+'">打开 PDF ↗</a>')}
- bind('sheets',j=>{i=j;draw()});draw()
+ let i=/^[1-9]$/.test(sub)?Number(sub)-1:0
+ frame('九张横向 A1 图纸，从城市总平面读到院街设计导则。点击图纸可放大，选下方链接下载整套图。',choice('sheets',sheets.map((s,j)=>'<b>'+pad(j+1)+'</b>'+s),i,'stack')+'<a class="link" href="assets/atlas.pdf?v=0d7f9673da" download="第二岸线_城市设计图集_A1.pdf">'+ic('down',16)+'下载完整图集</a>', '图集约 74 MB。打印采用 A1 横向，按实际大小输出。')
+ const regions=[
+  ['整图','all','0 0 841 594','点选总平面或右侧的 A、B、C 区，放大阅读。'],
+  ['总平面','map','20 59 451 501','字母对应三组图解。图中叠加了蓄水和封街两种独立情景。'],
+  ['A 绿地','a','480 57 342 139','借鉴田园城市的公共土地理念，让每个街坊都能步行进入公园。'],
+  ['B 交通','b','480 199 342 201','步行到同一站的两个站台，按较远一侧判断是否在 300 米内。'],
+  ['C 雨洪','c','480 403 342 156','草场平时供人使用，雨季兼顾蓄水。摊位移入雨廊，行人沿高处绕行。']
+ ]
+ function readPart(part){
+  const [,slug,rect,caption]=regions[part]
+  mark('parts02',part)
+  const tile='<image href="'+url('sheet2')+'" x="0" y="0" width="841" height="594" preserveAspectRatio="none"/>'
+  const [ox,oy,w,h]=rect.split(' ')
+  const crop='<svg x="'+ox+'" y="'+oy+'" width="'+w+'" height="'+h+'" viewBox="'+rect+'" overflow="hidden">'+tile+'</svg>'
+  const diagram=content=>'<svg class="sheetDetail" xmlns="http://www.w3.org/2000/svg" viewBox="'+rect+'" role="img" aria-label="'+sheets[1]+' · '+regions[part][0]+'">'+crop+content+'</svg>'
+  const areas=part?'':regions.slice(1).map(([name,,rect],index)=>{
+   const [x,y,w,h]=rect.split(' ')
+   return '<rect data-read="'+(index+1)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"><title>查看'+name+'</title></rect>'
+  }).join('')
+  const section=(r,alt)=>'<svg class="cut02" viewBox="'+r+'" role="img" aria-label="'+alt+'">'+tile+'</svg>'
+  const mini=part===2?'<b>田园城市 · 先留公共绿地，再落街坊</b>'+section('482 76 171 116','公园与两岸街坊')+'<p>公园从北圩延伸到南河。15 个混合街坊沿两侧高地展开，院街接入公园，约 719 米高廊连通建筑二层。</p>':
+   part===3?'<b>交通可达性 · 从主门量到两个站台</b>'+section('483 238 173 82','北苑花市到北圩西站两侧的模型步行路径')+'<p>两街都封闭时，B2、B3 沿河绕行。试设北圩西站后，花市这扇门到较远站台的路程从 413.6 米缩短到 284 米。</p>'+section('665 240 155 134','86 处主门的双向步行覆盖率'):
+   part===4?'<b>哥本哈根的启发 · 市集先上岸，草场再蓄水</b><p>借鉴恩厄公园的分时使用方式，把城市草场留作雨季的临时蓄水空间。</p>'+['晴日开市|从草场直穿到学园，步行 311.5 米。','预警移摊|18 个摊位移入西岸雨廊，留出 4 米中巷。','低场蓄水|改走北侧高路，全程 370.2 米，多走 58.7 米。'].map((t,j)=>'<div>'+section((485+j*114.5)+' 444 104 66',t.split('|')[0])+'<p><strong>'+t.split('|')[0]+'</strong>'+t.split('|')[1]+'</p></div>').join(''):''
+  $('.view').dataset.part=slug
+  art(diagram(areas)+(mini?'<div class="read02">'+mini+'</div>':''))
+  view('02　/　'+sheets[1],caption,diagram(''))
+  on('.art',e=>{
+   const hit=e.target.closest('[data-read]')
+   if(hit)choosePart(+hit.dataset.read)
+   else $('#zoom').click()
+  })
+ }
+ function savePosition(part){
+  const anchor='#atlas/'+(i+1)+(part?'/'+regions[part][1]:'')
+  if(location.hash!==anchor)history.replaceState(history.state,'',anchor)
+ }
+ function choosePart(part){readPart(part);savePosition(part)}
+ function draw(part=0){
+  const key='sheet'+(i+1)
+  $('.view').classList.toggle('synthesis',i===1)
+  out('#act','')
+  if(i===1){
+   out('#act',choice('parts02',regions.map(r=>r[0]),part,'switcher'))
+   bind('parts02',choosePart)
+   readPart(part)
+  }else{
+   photo(key,pad(i+1)+'　/　'+sheets[i],'A1　841 × 594 mm　 ·　 放大后滚轮缩放、拖动平移。')
+   $('.art').style.cursor='zoom-in'
+   on('.art',()=>$('#zoom').click())
+  }
+  out('#extra','<a class="play" target="_blank" href="assets/atlas.pdf?v=0d7f9673da#page='+(i+1)+'">打开 PDF ↗</a>')
+ }
+ bind('sheets',j=>{
+  i=j;draw();savePosition(0);presenter?.syncSheet(i)
+ })
+ draw(i===1?Math.max(0,regions.findIndex(r=>r[1]===location.hash.split('/')[2])):0)
 }
+
 function setup(){
  for(let k of ['ink','full','menu'])out('#'+k,ic(k,20))
  function menu(){out('#list','<div class="keyHint">空格或 → 下一步　 ← 上一步　 PageUp / PageDown 翻页</div>'+order.map((id,j)=>{let [slug,t,en,img]=pages[id];return `<a class="indexline ${id===page?'on':''}" href="#${slug}"><b>${pad(j)}</b>${im(img,'monoimg')}<span>${t}</span>${ic('up',16)}</a>`}).join(''));each('#list a',e=>on(e,()=>$('#index').close()));$('#index').showModal()}
@@ -733,7 +788,7 @@ function guide(){
  ]
  const items=steps[page],last=items.length
  const num=order.indexOf(page),next=order[num+1]
- let j=(page===11&&sub.startsWith('b'))?2:0
+ let j=page===13&&/^[1-9]$/.test(sub)?Number(sub)-1:(page===11&&sub.startsWith('b'))?2:0
  function show(n,back=false){
   stop()
   switch(page){
@@ -794,7 +849,7 @@ function guide(){
   j+=dir;show(j,dir<0);sync()
   if(document.activeElement?.matches('button,input,canvas'))document.activeElement.blur()
  }
- presenter={move,restoreModel(){if(page===2&&j)show(j,true)}}
+ presenter={move,syncSheet(i){if(page===13){j=i;sync()}},restoreModel(){if(page===2&&j)show(j,true)}}
  on('#guide',()=>move(1));on('#guideBack',()=>move(-1))
  if(resumeEnd===page){j=last;show(last,true)}
  resumeEnd=0
